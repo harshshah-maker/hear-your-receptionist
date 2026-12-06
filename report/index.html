@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK &amp; Dubai Customer Analysis</title>
+<meta name="description" content="Who books home services in the UK and Dubai, how they book, who already serves them, and what that means for an AI receptionist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .doc { max-width: 820px; }
+  .doc h1 { font-size: clamp(34px, 6vw, 54px); }
+  .doc h2 { font: 400 30px/1.15 "Instrument Serif", Georgia, serif; margin: 44px 0 10px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .doc h3 { font-size: 16px; margin: 26px 0 8px; }
+  .doc p, .doc li { font-size: 15.5px; }
+  .doc li { margin: 5px 0; }
+  .doc a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .src { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .src a { color: var(--muted); }
+  .tldr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin-top: 28px; }
+  .tldr li { margin: 8px 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 16px 0; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .stat b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; background: var(--surface-2); font-size: 12px; color: var(--muted); padding: 9px 12px; }
+  td { padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .flag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: 2px; }
+  .flag.warn { background: #fde8dc; color: #9a3412; }
+  .inference { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .todo { border: 1px dashed var(--muted); border-radius: var(--radius); padding: 18px 22px; color: var(--muted); }
+  .persona { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin: 12px 0; }
+  .persona h3 { margin-top: 0; }
+  .persona p { margin: 6px 0; font-size: 14.5px; }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="../" style="color:inherit;text-decoration:none">Hear Your Receptionist</a>
+  <nav><a href="../">Receptionist demo</a><a href="../weather/">Weather Outbound</a></nav>
+</header>
+
+<main class="wrap doc">
+  <p class="eyebrow" style="margin-top:32px">Customer analysis · Harsh Shah · December 2026</p>
+  <h1>Home services in the UK and Dubai: <em>who answers the phone?</em></h1>
+  <p class="lede">Broccoli is built for US contractors. This report looks at two English-speaking markets with the same emergency-driven demand: who the customers are, how they book, who already serves them, and where an AI receptionist fits. Every number links to its source, and anything I couldn't verify is marked as such.</p>
+
+  <div class="tldr">
+    <b>Summary</b>
+    <ul>
+      <li><b>The UK looks like the US.</b> It is very fragmented: about 95% of plumbing and heating firms have fewer than 10 people. Demand spikes when boilers fail in winter, and many leads are sold to 3–5 trades at once, so whoever replies first wins. The catch is that <b>Checkatrade is giving members an AI receptionist for free</b>, and <b>Elyos AI</b> raised a $13m Series A to build agents for UK trades.</li>
+      <li><b>Dubai is a different shape.</b> Summer AC failures at over 50°C drive demand. Booking happens on WhatsApp first, in many languages, and big facility-management firms and annual maintenance contracts (AMCs) hold much of the market. There are Arabic voice-AI startups, but I found <b>none focused on home-service trades</b>.</li>
+      <li><b>The wedge differs by market.</b> In the UK it's speed-to-lead on shared marketplace leads plus integrations with field-service software. In Dubai it's WhatsApp-first, multilingual booking sold to facility-management and AMC operators rather than one-person trades.</li>
+    </ul>
+  </div>
+
+  <!-- ===================================================== UK -->
+  <h2>United Kingdom</h2>
+
+  <div class="stats">
+    <div class="stat"><b>46,450</b><span>plumbing, heating &amp; AC businesses (SIC 43.22), March 2025</span></div>
+    <div class="stat"><b>49,735</b><span>electrical installation businesses (SIC 43.21)</span></div>
+    <div class="stat"><b>~95%</b><span>of plumbing/heating firms have fewer than 10 employees</span></div>
+    <div class="stat"><b>25</b><span>plumbing/heating firms with 250+ staff</span></div>
+  </div>
+  <p class="src">Source: <a href="https://www.ons.gov.uk/businessindustryandtrade/business/activitysizeandlocation/adhocs/3256plumbingandheatingenterprises2024and2025">ONS ad hoc 3256</a>. Counts only VAT/PAYE-registered firms, so the long tail of sole traders is bigger still.</p>
+
+  <h3>When the phone rings: winter</h3>
+  <p>Boilers break more in cold weather simply because they're running harder <span class="src">(<a href="https://www.homeserve.co.uk/heating/boiler-help-and-advice/boiler-how-to/what-to-do-if-your-boiler-breaks-in-the-winter/">HomeServe</a>)</span>. In a record-cold December, HomeServe had so many emergency call-outs that it apologised for long call waits <span class="src">(<a href="https://www.insider.co.uk/news/cold-snap-boosts-homeserve-demand-9880689">Insider</a>)</span>. Even the biggest player couldn't answer every call. That is the problem an AI receptionist solves.</p>
+  <p>One survey estimates plumbers lose about £26k a year to missed calls <span class="src">(<a href="https://www.hvpmag.co.uk/Missed-calls-cost-plumbers-over-amppound25000-a-year-according-to-survey">HVP</a>; original survey not verified)</span>.</p>
+
+  <h3>How UK homeowners find a trade</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Platform</th><th>Model</th><th>Why it matters for speed-to-lead</th></tr></thead>
+    <tbody>
+      <tr><td>Checkatrade</td><td>Vetted directory; trades pay a membership. Owned by Brookfield via HomeServe. <span class="src"><a href="https://en.wikipedia.org/wiki/Checkatrade">source</a></span></td><td>Now gives members an AI receptionist. See competitors below.</td></tr>
+      <tr><td>MyBuilder</td><td>Homeowner posts a job; trades pay when shortlisted. Majority-owned by Angi. <span class="src"><a href="https://ir.angi.com/node/9561">source</a></span></td><td>The same US parent as Angi, a lead source Broccoli already handles.</td></tr>
+      <tr><td>Rated People</td><td>Subscription plus lead credits; each lead goes to up to 3 trades. <span class="src"><a href="https://whito.co.uk/trades/guides/trades-lead-generation-cost-uk/">source</a></span></td><td>A shared lead means the first to reply usually wins.</td></tr>
+      <tr><td>Bark</td><td>Pay per lead with credits; each lead goes to up to 5 professionals. <span class="src"><a href="https://whito.co.uk/trades/guides/trades-lead-generation-cost-uk/">source</a></span></td><td>The sharpest speed-to-lead race in the market.</td></tr>
+      <tr><td>TrustATrader</td><td>Membership directory with no per-lead fees. <span class="src"><a href="https://whito.co.uk/trades/uk-trade-directory-costs/">source</a></span></td><td>Inbound calls straight to the trade.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The big providers</h3>
+  <ul>
+    <li><b>British Gas (Centrica):</b> 2.95m services customers and 7,000 engineers. <span class="src">(<a href="https://centrica.com/our-businesses/british-gas">Centrica</a>)</span></li>
+    <li><b>HomeServe UK:</b> owned by Brookfield, the same group that owns Checkatrade.</li>
+    <li><b>Pimlico Plumbers:</b> now part of Neighborly, which is KKR-backed. Neighborly also owns Mr. Electric in the US, which Broccoli lists among its enterprise customers. <span class="src">(<a href="https://www.global-franchise.com/?p=6938">Global Franchise</a>)</span></li>
+    <li><b>BOXT:</b> online boiler installation; raised £20m from Brookfield. <span class="src">(<a href="https://www.uktech.news/energy/boxt-funding-20220127">UKTN</a>)</span></li>
+    <li><b>Domestic &amp; General:</b> appliance cover; acquired by Asurion. <span class="src">(<a href="https://www.insurancebusinessmag.com/uk/news/mergers-acquisitions/asurion-completes-domestic-and-general-takeover-592949.aspx">Insurance Business</a>)</span></li>
+    <li><b>CORGI HomePlan:</b> Hometree agreed to buy it as part of OVO's home-services arm in May 2026; completion not verified. <span class="src">(<a href="https://www.hometree.co.uk/news/hometree-buys-ovos-home-services-arm-including-corgi-homeplan-to-create-the-uks-third-largest-and-highest-rated-home-services-provider/">Hometree</a>)</span></li>
+  </ul>
+  <p><span class="inference">My read:</span> the UK is consolidating under private equity and franchise groups (Brookfield, Neighborly/KKR, Asurion). That looks like the US rollups Broccoli already sells to, such as Apex and Authority Brands. The Neighborly link is a real door in.</p>
+
+  <h3>Software trades already use</h3>
+  <p>Simpro (which bought BigChange) <span class="src">(<a href="https://www.simprogroup.com/company/press/simpro-group-acquires-bigchange">Simpro</a>)</span>, Tradify (bought by The Access Group; about 20k customers across the UK, NZ and Australia) <span class="src">(<a href="https://www.businesswire.com/news/home/20241001196819/en">Business Wire</a>)</span>, Joblogic (Vista-backed) <span class="src">(<a href="https://www.joblogic.com/blog/joblogic-acquires-arantico-and-invida">Joblogic</a>)</span>, Commusoft <span class="src">(<a href="https://www.commusoft.co.uk/?p=310">Commusoft</a>)</span> and ServiceM8 <span class="src">(<a href="https://www.servicem8.com/uk/industries/plumbing-software">ServiceM8</a>)</span>. These are the UK equivalents of ServiceTitan and Housecall Pro, so an AI receptionist would need to book directly into them.</p>
+
+  <h3>Competition: AI receptionists already in the UK</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Player</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td>Checkatrade <span class="flag warn">biggest threat</span></td><td>AI receptionist offered to members free during an introductory period <span class="src">(<a href="https://www.checkatrade.com/product-terms-ai-receptionist">terms</a>)</span>, plus "TradeMore", AI software for trades <span class="src">(<a href="https://www.checkatrade.com/blog/news/trademore-launch/">source</a>)</span>.</td></tr>
+      <tr><td>Elyos AI <span class="flag warn">closest to Broccoli</span></td><td>London-based. $13m Series A in January 2026 (Blackbird, YC, Pi Labs) for AI agents that book, dispatch and follow up for trades. <span class="src">(<a href="https://itbrief.co.uk/story/elyos-ai-raises-usd-13m-to-scale-trade-service-agents">IT Brief</a>)</span></td></tr>
+      <tr><td>Moneypenny</td><td>AI receptionist from £49/month with handoff to human receptionists. <span class="src">(<a href="https://moneypenny.com/uk/ai-receptionist/">source</a>)</span></td></tr>
+      <tr><td>BT Business</td><td>AI receptionist for small businesses. <span class="src">(<a href="https://techradar.com/pro/bt-business-wants-to-help-uk-smbs-get-on-board-with-ai-including-a-new-ai-receptionist">TechRadar</a>)</span></td></tr>
+      <tr><td>AllDayPA</td><td>Human call answering for tradespeople. <span class="src">(<a href="https://www.alldaypa.co.uk/sectors/tradespeople/">source</a>)</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Customer habits that create calls</h3>
+  <ul>
+    <li><b>Landlord gas safety checks:</b> landlords must have a Gas Safe engineer check every gas appliance each year <span class="src">(<a href="https://www.hse.gov.uk/gas/domestic/faqlandlord.htm">HSE</a>)</span>. Without the certificate they can't serve a valid section 21 notice <span class="src">(<a href="https://england.shelter.org.uk/professional_resources/legal/housing_conditions/safety_standards_in_the_home/gas_safety_in_rented_homes">Shelter</a>)</span>. That's a predictable yearly renewal call, a natural fit for Outbound.</li>
+    <li><b>Boiler cover subscriptions:</b> HomeServe's basic cover was £150 in year one, rising to £374.52 in year two <span class="src">(<a href="https://www.which.co.uk/reviews/boiler-servicing-contracts/article/how-we-assess-boiler-cover">Which?</a>)</span>. This works like the US maintenance memberships Broccoli's agents already sell.</li>
+  </ul>
+
+  <h3>Rules on automated calling</h3>
+  <ul>
+    <li><b>PECR regulation 19:</b> automated marketing calls need specific prior consent <span class="src">(<a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/electronic-and-telephone-marketing/">ICO</a>)</span>. The ICO fined two energy firms £550k for "avatar" robocalls in September 2025 <span class="src">(<a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/09/warning-over-robo-calls-as-energy-firms-fined-half-a-million-pounds-for-unlawful-marketing-calls">ICO</a>)</span>.</li>
+    <li>I found no ICO guidance specific to conversational AI. <span class="inference">My read:</span> answering inbound calls and calling back someone who asked for a quote are low risk. Outbound win-back campaigns need consent and legal advice.</li>
+    <li><b>Call recording:</b> covered by the 2018 interception regulations <span class="src">(<a href="https://www.legislation.gov.uk/uksi/2018/356/data.html">SI 2018/356</a>)</span> and needs a lawful basis under UK GDPR.</li>
+  </ul>
+
+  <!-- ===================================================== UAE -->
+  <h2>Dubai / UAE</h2>
+
+  <div class="stats">
+    <div class="stat"><b>51.8°C</b><span>Sweihan, 1 August 2025</span></div>
+    <div class="stat"><b>10m+</b><span>bookings on Justlife, the largest home-services app</span></div>
+    <div class="stat"><b>85%</b><span>of UAE residents want businesses to offer WhatsApp support</span></div>
+    <div class="stat"><b>~88%</b><span>of residents are expatriates</span></div>
+  </div>
+  <p class="src">Sources: <a href="https://www.khaleejtimes.com/uae/weather/uae-weather-temperatures-hit-518cin-al-ain-says-ncm">Khaleej Times</a> · <a href="https://www.zawya.com/en/press-release/companies-news/justlife-crosses-10mln-bookings-strengthening-its-role-in-the-uaes-service-economy-snkn0ebt">Zawya</a> · <a href="https://communicateonline.me/news/85-percent-of-uae-residents-want-businesses-to-use-whatsapp/">YouGov for Zbooni</a> · <a href="https://en.wikipedia.org/wiki/Languages_of_the_United_Arab_Emirates">UN figures via Wikipedia</a>. I found no credible count of UAE trades businesses.</p>
+
+  <h3>When the phone rings: summer</h3>
+  <p>Temperatures above 50°C are now normal. May 2025 hit 51.6°C, a record for May <span class="src">(<a href="https://gulfnews.com/uae/weather/uae-records-hottest-may-in-over-two-decades-with-temperatures-reaching-516c-1.500159465">Gulf News</a>)</span>. AC firms have reported demand jumping 150% during heat spikes <span class="src">(<a href="https://gulfnews.com/uae/hot-weather-spells-windfall-for-ac-repair-shops-in-the-uae-1.64683814">Gulf News</a>, an older report)</span>. When an AC fails in Dubai in August, it's an emergency, not an inconvenience.</p>
+
+  <h3>How Dubai residents book</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Channel</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td>Justlife</td><td>Dubai home-services super-app: 10m+ bookings and about 5,000 professionals; returning users were over 75% of 2025 revenue. Also sold inside Careem. <span class="src">(<a href="https://www.zawya.com/en/press-release/companies-news/justlife-crosses-10mln-bookings-strengthening-its-role-in-the-uaes-service-economy-snkn0ebt">Zawya</a>, <a href="https://blog.careem.com/posts/more-home-services-now-on-careem">Careem</a>)</span></td></tr>
+      <tr><td>ServiceMarket</td><td>Marketplace since 2013, acquired by e&amp; in 2023 and available in the Smiles app. Covers AC, plumbing and electrical. <span class="src">(<a href="https://servicemarket.com/en/about-us">source</a>)</span></td></tr>
+      <tr><td>Urban Company</td><td>The Indian home-services company. Launched in Abu Dhabi in 2023, partnered with noon, and set up a UAE subsidiary in November 2025. <span class="src">(<a href="https://enterpriseam.com/mena-india/2025/11/05/urban-company-enters-uae-with-new-subsidiary/">Enterprise</a>)</span></td></tr>
+      <tr><td>Dubizzle</td><td>Classifieds where freelancers and licensed companies list AC repair and handyman work. <span class="src">(<a href="https://uae.dubizzle.com/community/home-maintenance/ac-maintenance-and-repair/2026/4/24/home-repairing-service-2-466---39501d0acb9a45be999cb10b3b11b362/">listing</a>)</span></td></tr>
+      <tr><td>WhatsApp</td><td>The default way to reach a business. Firms list a WhatsApp number next to the phone number. 9 in 10 residents still prefer a human over a chatbot. <span class="src">(<a href="https://www.khaleejtimes.com/uae/uae-human-or-chatbot-heres-what-90-of-residents-prefer-for-customer-support">Khaleej Times</a>)</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The big providers: facility management and AMCs</h3>
+  <ul>
+    <li><b>Emrill:</b> manages 254 residential communities. <span class="src">(<a href="https://www.zawya.com/en/press-release/companies-news/emrill-reports-9-revenue-growth-in-2025-exceeding-annual-targets-n3hr9pot">Zawya</a>)</span></li>
+    <li><b>Imdaad:</b> owned by ICD; its residential arm HomePro sells AC maintenance and annual contracts. <span class="src">(<a href="https://icd.gov.ae/portfolio/imdaad/">ICD</a>)</span></li>
+    <li><b>Farnek</b> (residential arm reportedly Hitches &amp; Glitches) and <b>Enova</b> (a Majid Al Futtaim and Veolia joint venture). <span class="src">(<a href="https://realestateclubdubai.com/blog/property-management/best-facilities-management-companies-dubai-2026">directory</a>)</span></li>
+    <li><b>AMC specialists:</b> for example, European Technical sells annual contracts from AED 1,499 for apartments and AED 2,999 for villas. <span class="src">(<a href="https://outlookindia.com/xhub/featured-insights/european-technical-llc-introduces-annual-home-maintenance-plans-starting-at-aed-1499">source</a>)</span></li>
+  </ul>
+  <p><span class="inference">My read:</span> annual maintenance contracts are Dubai's version of US memberships, and the large FM firms are its version of US rollups. One FM firm managing 254 communities answers a lot of calls.</p>
+
+  <h3>Competition: voice AI in the UAE</h3>
+  <p>Neyox.ai (Arabic-dialect voice agents) <span class="src">(<a href="https://www.khaleejtimes.com/kt-network/neyoxai-launches-intelligent-voice-ai-agents-in-the-uae">source</a>)</span>, CNTXT AI's Munsit <span class="src">(<a href="https://mena.entrepreneur.com/news-and-trends/cntxt-ai-launches-munsit-the-worlds-most-accurate-arabic/504008">source</a>)</span>, CozmoX (YC) <span class="src">(<a href="https://www.wamda.com/index.php/2024/12/yc-backed-cozmox-ai-launches-voice-ai-employees-platform">source</a>)</span> and Callab.ai (YC) <span class="src">(<a href="https://mena.entrepreneur.com/starting-a-business/how-tunisian-born-clusterlab-is-making-voice-ai-smarter-for-the-region">source</a>)</span>. They are all horizontal voice platforms. <b>I found none built for home-service trades.</b></p>
+
+  <h3>Customer habits that create calls</h3>
+  <ul>
+    <li><b>Many languages:</b> with about 88% of residents expatriates, the receptionist has to handle Arabic, English, Hindi/Urdu, Malayalam and Tagalog. Callers switch languages mid-sentence.</li>
+    <li><b>Three parties on a repair:</b> under Dubai Law 26 of 2007, the landlord pays for repairs unless the lease says otherwise, and tenants often cover minor repairs under AED 500 <span class="src">(<a href="https://gulfnews.com/ask-gulf-news/dubai-rental-repairs-who-pays-for-maintenance-and-damage-1.500637194">Gulf News</a>)</span>. A good receptionist asks "are you the owner or the tenant?" before booking.</li>
+  </ul>
+
+  <h3>Rules on automated calling</h3>
+  <ul>
+    <li><b>Telemarketing rules (Cabinet Resolutions 56 and 57 of 2024, in force 27 August 2024):</b> TDRA approval required; marketing calls only from 9am to 6pm; at most one call a day and two a week if unanswered; company-licensed numbers only; and the Do Not Call Register must be respected. Fines run from AED 50k to 150k. <span class="src">(<a href="https://www.clydeco.com/en/insights/2024/07/uae-tightens-telemarketing-regulations-what-you-ne">Clyde &amp; Co</a>)</span></li>
+    <li><span class="inference">My read:</span> these rules cover <i>marketing</i> calls. Answering inbound calls is likely outside them, but an Outbound product in the UAE would need its calling-hours and frequency limits built in.</li>
+    <li><b>PDPL (Decree-Law 45/2021):</b> the executive regulations were still pending as of January 2025, so enforcement is unclear. <span class="src">(<a href="https://www.dlapiperdataprotection.com/?t=law&c=AE">DLA Piper</a>)</span></li>
+  </ul>
+
+  <!-- ===================================================== Personas -->
+  <h2>Who the customer is</h2>
+  <p>These are two composite personas drawn from the research above. They're illustrations, not interviews.</p>
+  <div class="persona">
+    <h3>UK: the 4-person heating firm in London</h3>
+    <p><b>Gets work from:</b> Checkatrade, Bark and Rated People leads, plus repeat customers and landlords.</p>
+    <p><b>Pain:</b> in January, every boiler call comes at once while the owner is under a boiler himself. A Bark lead shared with 4 other firms is gone within the hour.</p>
+    <p><b>Would buy:</b> something that answers every call, books into Commusoft or Tradify, and replies to marketplace leads in seconds.</p>
+  </div>
+  <div class="persona">
+    <h3>Dubai: the AMC operator with 3,000 contracts</h3>
+    <p><b>Gets work from:</b> annual maintenance contracts on villas and apartments, WhatsApp, and Justlife or ServiceMarket overflow.</p>
+    <p><b>Pain:</b> in August, AC failures flood WhatsApp and the phones in four languages. Staff have to check whether the caller is the tenant or the landlord, and whether the contract covers the job.</p>
+    <p><b>Would buy:</b> a multilingual agent across WhatsApp and voice that checks the contract, books the technician, and stays inside the TDRA calling rules for renewal campaigns.</p>
+  </div>
+
+  <!-- ===================================================== Conversations -->
+  <h2>What homeowners told me</h2>
+  <div class="todo">
+    <p><b>Being filled in.</b> I'm talking to family members who own homes in the UK and Dubai about the last time their boiler, AC or plumbing broke: who they called, whether anyone answered, how long it took, and how they'd feel about an AI booking them in. Their real answers go here.</p>
+  </div>
+
+  <!-- ===================================================== So what -->
+  <h2>What this means for Broccoli</h2>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>United Kingdom</th><th>Dubai / UAE</th></tr></thead>
+    <tbody>
+      <tr><td>Emergency peak</td><td>Winter: no heat, no hot water</td><td>Summer: AC down at 50°C</td></tr>
+      <tr><td>Who to sell to</td><td>PE and franchise rollups (Neighborly/Pimlico) and multi-van heating firms</td><td>FM companies and AMC operators</td></tr>
+      <tr><td>Main channel</td><td>Phone plus shared marketplace leads</td><td>WhatsApp plus phone</td></tr>
+      <tr><td>Wedge</td><td>Speed-to-lead on Bark, Rated People and MyBuilder leads; booking into Commusoft, Tradify and Simpro</td><td>Multilingual WhatsApp and voice; AMC renewals through Outbound</td></tr>
+      <tr><td>Competition</td><td>Checkatrade (free AI receptionist), Elyos AI ($13m)</td><td>Horizontal Arabic voice AI; nobody focused on trades</td></tr>
+      <tr><td>Compliance</td><td>PECR consent for outbound</td><td>TDRA calling hours, frequency limits, DNC register</td></tr>
+    </tbody>
+  </table></div>
+  <p>Broccoli's US playbook (inbound plus Outbound plus memberships, sold to rollups) carries over to both markets. The UK needs a sharper angle than "answer the phone" because that is becoming free. Dubai is the more open market, with the hardest language problem.</p>
+
+  <p class="small muted" style="margin:48px 0">Researched December 2026. Facts were taken from the linked sources; some secondary sources and older figures are flagged as such. "My read" marks my own inference. Unofficial and not affiliated with Broccoli.</p>
+</main>
+</body>
+</html>

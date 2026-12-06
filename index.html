@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hear Your Receptionist</title>
+<meta name="description" content="Paste a home-service company's website and talk to its AI receptionist a minute later. An unofficial demo for Broccoli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <span class="brand">Hear Your Receptionist</span>
+  <nav>
+    <a href="report/">UK &amp; Dubai report</a>
+    <a href="weather/">Weather Outbound</a>
+  </nav>
+</header>
+
+<section class="wrap hero">
+  <p class="eyebrow">An unofficial demo for Broccoli · by Harsh Shah</p>
+  <h1>Hear your business<br><em>answer its own phone.</em></h1>
+  <p class="lede">Paste a home-service company's website. A minute later, its AI receptionist knows the services, service area and hours, and you can call it.</p>
+
+  <form id="urlForm" class="urlbar">
+    <input id="url" type="text" inputmode="url" autocomplete="off" placeholder="smithplumbing.com" aria-label="Website URL">
+    <button type="submit" class="primary">Build receptionist</button>
+  </form>
+  <div class="samples-row">
+    <span class="muted small">Or try a sample business:</span>
+    <div id="samples" class="samples"></div>
+  </div>
+  <details class="paste">
+    <summary>Site blocks readers? Paste its text instead</summary>
+    <textarea id="pasteText" rows="5" placeholder="Copy the homepage text and paste it here"></textarea>
+    <button type="button" id="pasteBtn">Build from text</button>
+  </details>
+
+  <ol id="steps" class="steps" hidden>
+    <li>Reading the website</li>
+    <li>Finding services, area and hours</li>
+    <li>Writing the receptionist's script</li>
+    <li>Ready to call</li>
+  </ol>
+  <p id="error" class="error" hidden></p>
+</section>
+
+<section id="result" class="wrap result" hidden>
+  <div class="cols">
+    <div class="card">
+      <h2>What it learned</h2>
+      <p class="muted small">Pulled from the website. Edit the name if it's wrong.</p>
+      <label class="field">Business name<input id="bizName" type="text"></label>
+      <label class="field">Receptionist's name<input id="agentName" type="text" value="Ava"></label>
+      <div id="learned" class="learned"></div>
+      <div class="greeting">
+        <span class="muted small">It answers with</span>
+        <p id="greeting"></p>
+      </div>
+    </div>
+
+    <div class="card phone">
+      <div class="phone-head">
+        <div>
+          <h2>Call it</h2>
+          <span id="phoneStatus" class="status">Ready</span>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="voiceOn" checked> Voice</label>
+          <label><input type="checkbox" id="micOn" checked> Mic</label>
+        </div>
+      </div>
+      <label class="field small-field">Voice<select id="voice"></select></label>
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+      <div class="interim"><span id="micState" class="mic">Mic ready</span> <span id="interim" class="muted"></span></div>
+      <form id="replyForm" class="reply">
+        <input id="reply" type="text" autocomplete="off" placeholder="Type what the caller says…" disabled>
+        <button id="sendBtn" type="submit" disabled>Send</button>
+      </form>
+      <div class="call-actions">
+        <button id="callBtn" type="button" class="primary call">Call</button>
+        <button id="hangBtn" type="button" class="hang" hidden>Hang up</button>
+      </div>
+      <div id="record" class="record" hidden>
+        <span class="muted small">Job written to the CRM</span>
+        <pre id="recordJson"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap why">
+  <h2>Why this matters for Broccoli</h2>
+  <div class="three">
+    <div class="card">
+      <h3>The best sales demo is their own phone</h3>
+      <p>A contractor doesn't need a slide deck about AI answering. They need to hear <em>their</em> company name, <em>their</em> services and <em>their</em> towns come back in a call, before the first meeting.</p>
+    </div>
+    <div class="card">
+      <h3>It pairs with Voice Studio</h3>
+      <p>This demo uses the browser's built-in voice. With Broccoli's Voice Studio, the same call could use the contractor's best CSR's voice. That moment closes deals.</p>
+    </div>
+    <div class="card">
+      <h3>Reps can make one for every prospect</h3>
+      <p>Before a call, a rep pastes the prospect's site and sends a link: "We built your receptionist, give it a call." It's personal outbound at the cost of one URL.</p>
+    </div>
+  </div>
+  <p class="small muted note">How it works: the website is read through the free r.jina.ai reader. Simple rules pull out the business details, and a scripted receptionist runs in your browser using the Web Speech API. No API keys, no server, and nothing is stored. A production version would swap the rules for an LLM and use a real voice stack. The sample businesses are fictional. Unofficial and not affiliated with Broccoli.</p>
+</section>
+
+<footer class="wrap small muted">Built by Harsh Shah · <a href="report/">UK &amp; Dubai customer analysis</a> · <a href="weather/">Weather-triggered Outbound prototype</a></footer>
+
+<script src="samples.js"></script>
+<script src="receptionist.js"></script>
+</body>
+</html>

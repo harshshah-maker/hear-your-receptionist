@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather-Triggered Outbound</title>
+<meta name="description" content="An unofficial pitch for Broccoli: fill the board before the weather hits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero wrap">
+  <p class="eyebrow">An unofficial pitch for Broccoli · by Harsh Shah</p>
+  <h1>The phones go quiet before the heatwave.<br><em>Fill the board before it hits.</em></h1>
+  <p class="lede">Home-service demand follows the weather. The two or three days before a heat or freeze event are usually slow, and then the board overflows. This prototype watches the National Weather Service forecast, spots the event early, and builds a ranked Outbound campaign that fills the slow days first.</p>
+  <nav class="toc">
+    <a href="#prototype">1 · Prototype</a>
+    <a href="#teardown">2 · What I'm testing</a>
+    <a href="#bets">3 · Three bets</a>
+    <a href="#me">4 · Who I am</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap" id="prototype">
+  <div class="section-head">
+    <h2><span class="num">1</span> The prototype</h2>
+    <p class="muted">Pick a market. The simulated events show what happens when a trigger fires. "Live NWS" pulls the real 7-day National Weather Service forecast for that city. The contractor and its customers are mock data.</p>
+  </div>
+
+  <div class="controls card">
+    <label class="field">
+      <span>Market</span>
+      <select id="city"></select>
+    </label>
+    <div class="field">
+      <span>Forecast</span>
+      <div class="seg" role="radiogroup" id="scenario">
+        <button type="button" data-v="heat" aria-pressed="true">Simulate heatwave</button>
+        <button type="button" data-v="live" aria-pressed="false">Live NWS</button>
+        <button type="button" data-v="freeze" aria-pressed="false">Simulate freeze</button>
+      </div>
+    </div>
+    <div class="field contractor">
+      <span>Contractor (mock)</span>
+      <strong id="contractor"></strong>
+    </div>
+  </div>
+
+  <div class="source muted" id="source"></div>
+  <div class="forecast" id="forecast"></div>
+  <div class="banner" id="banner"></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head">
+        <h3>The board: jobs per day</h3>
+        <span class="muted small" id="capnote"></span>
+      </div>
+      <div id="board" class="board"></div>
+      <div class="legend">
+        <span><i class="sw base"></i>Already booked</span>
+        <span><i class="sw fill"></i>Filled by Outbound</span>
+        <span><i class="sw over"></i>Demand over capacity</span>
+        <span><i class="sw cap"></i>Tech capacity</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Campaign segments</h3></div>
+      <div id="segments"></div>
+    </div>
+  </div>
+
+  <div class="grid2 list-grid">
+    <div class="card">
+      <div class="card-head">
+        <h3>Call list, ranked</h3>
+        <span class="muted small">Click a row to see its script</span>
+      </div>
+      <div class="table-wrap"><table class="calls" id="calls"></table></div>
+      <p class="small muted" id="excluded"></p>
+    </div>
+    <div class="card script-card">
+      <div class="card-head"><h3>Outbound call script</h3></div>
+      <div id="script"></div>
+    </div>
+  </div>
+
+  <details class="assumptions">
+    <summary>Assumptions behind the numbers</summary>
+    <ul>
+      <li>8 techs × 5 jobs a day = 40 slots. A normal day is 26–31 jobs already booked.</li>
+      <li>Triggers are relative to each market. Heat fires at 108°F in Phoenix but 95°F in Atlanta. Freeze fires at 32°F in Phoenix but −5°F in Minneapolis. A freeze in Dallas is a much bigger event than one in Minneapolis.</li>
+      <li>Booking rates per segment: members 38–46%, aging systems 22–24%, lapsed 14–15%. Tickets: member tune-up add-ons $95, tune-up $129–149, freeze prep $189, membership $228 a year, replacement $11,500.</li>
+      <li>Customers without call consent on file are excluded from automated calls (TCPA).</li>
+      <li>All customers, names and phone numbers are generated. No real data is used.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="wrap" id="teardown">
+  <div class="section-head">
+    <h2><span class="num">2</span> What I'm testing on real calls</h2>
+    <p class="muted">Six hypotheses about where an AI receptionist for home services is most likely to slip. Each one has a test I'm running by calling lines that Broccoli answers. Results get logged below as I go.</p>
+  </div>
+  <div class="hyps" id="hyps"></div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Call log</h3>
+      <span class="muted small" id="logcount"></span>
+    </div>
+    <div class="table-wrap"><table class="log" id="log"></table></div>
+  </div>
+</section>
+
+<section class="wrap" id="bets">
+  <div class="section-head">
+    <h2><span class="num">3</span> Three bets</h2>
+  </div>
+  <div class="bets">
+    <article class="card bet">
+      <p class="tag">Built · above</p>
+      <h3>Weather-triggered Outbound</h3>
+      <p>Outbound "fills the board when phones are slow." The weather tells you when the board is about to be slow and then overflow. Calling before the event turns the quiet days into booked tune-ups, and it catches failing systems before they become emergency calls.</p>
+    </article>
+    <article class="card bet">
+      <p class="tag">Next</p>
+      <h3>"Hear your own receptionist" in 60 seconds</h3>
+      <p>A contractor pastes their website. Their services, area and hours become a working agent that answers as their business. Combined with Voice Studio, the sales demo becomes their own phone line answering itself.</p>
+    </article>
+    <article class="card bet">
+      <p class="tag">Next</p>
+      <h3>Public Speed to Lead report</h3>
+      <p>Submit honest test enquiries to 50 contractors in one metro and publish how long they take to reply. It's useful to the trade, it gets shared, and every slow reply is a reason to buy Speed to Lead.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="me">
+  <div class="section-head">
+    <h2><span class="num">4</span> Who I am</h2>
+  </div>
+  <div class="card me">
+    <p>I'm Harsh. I run growth at Plazza: push, lifecycle and ad creative. Most of my day is deciding who gets which message, when, and whether it was worth sending. That is the same problem Outbound solves, but on the phone.</p>
+    <p>I'd like to do this for Broccoli from Bangalore, as a right hand to whoever owns Outbound: shipping campaign experiments, digging into booking data, and building tools like this one.</p>
+    <p class="muted small">Unofficial. Not affiliated with or endorsed by Broccoli. All contractor and customer data on this page is mock data.</p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap muted small">Forecast data: National Weather Service (api.weather.gov). Built by Harsh Shah.</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
